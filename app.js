@@ -110,7 +110,7 @@ let currentPole='LP', currentPage='PP0-AVAL-1';
 let token = sessionStorage.getItem('nawfal_token') || null;
 const API_BASE = (window.location.hostname === 'localhost' || window.location.protocol === 'file:')
   ? 'http://localhost:4000/api'
-  : 'https://TON-PROJET.up.railway.app/api';
+  : 'https://nawfal-production.up.railway.app/api';
 
 async function api(path, opts = {}) {
   const res = await fetch(API_BASE + path, {
