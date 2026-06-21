@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(awk 'NR==705{start=NR} /\";$/ && NR>700 && NR<750{print NR; exit}' \"/Users/mac/Desktop/nawfal/interface escalation V18.html\")",
+      "Bash(awk 'NR==705{print length\\($0\\)}' \"/Users/mac/Desktop/nawfal/interface escalation V18.html\")",
+      "Bash(node --check /Users/mac/Desktop/nawfal/app.js)",
+      "Bash(node --check /Users/mac/Desktop/nawfal/backend/server.js)",
+      "Bash(node --check /Users/mac/Desktop/nawfal/backend/routes/auth.js)",
+      "Bash(node --check /Users/mac/Desktop/nawfal/backend/routes/escalations.js)",
+      "Bash(node --check /Users/mac/Desktop/nawfal/backend/routes/sqcdp.js)",
+      "Bash(node --check /Users/mac/Desktop/nawfal/backend/routes/admin.js)",
+      "Bash(brew services *)",
+      "Bash(psql -U postgres -c \"SELECT version\\(\\);\")",
+      "Bash(psql -U mac -c \"SELECT version\\(\\);\")",
+      "Bash(psql -c \"SELECT version\\(\\);\")",
+      "Bash(psql -l)",
+      "Bash(node scripts/init-db.js)",
+      "Bash(node server.js)",
+      "Bash(curl -s http://localhost:4000/api/health)",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s -X POST http://localhost:4000/api/auth/login -H 'Content-Type: application/json' -d '{\"code\":\"SUPPLY\",\"mdp\":\"SUPPLY\"}')",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(f'{len\\(d\\)} escalades'\\)\")",
+      "Bash(curl -s -X POST http://localhost:4000/api/auth/login -H 'Content-Type: application/json' -d '{\"login\":\"admin\",\"mdp\":\"1996718admin\",\"isAdmin\":true}')",
+      "Bash(pkill -f \"node server.js\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('ESC created:', d.get\\('id'\\) or d\\)\")"
+    ]
+  }
+}

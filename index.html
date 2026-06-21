@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Escalation PP0→PP3 Supply — Aero Excellence V18</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- ÉCRAN D'ACCUEIL                            -->
+<!-- ══════════════════════════════════════════ -->
+<div id="loginScreen" style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#0a2540,#1f4e79,#2f75b5)">
+
+  <!-- ÉTAPE 1 : Choix module -->
+  <div id="cardChoice" style="background:white;border-radius:20px;padding:36px 44px;width:100%;max-width:420px;text-align:center;box-shadow:0 20px 60px #0004">
+    <img src="" id="flogo1" style="max-width:260px;width:85%;margin-bottom:20px;object-fit:contain">
+    <p style="margin:0 0 28px;color:#6b7280;font-size:13px">Refaccto</p>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <button onclick="goLogin('escalation')" style="width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(135deg,#1f4e79,#2f75b5);color:white;font-size:15px;font-weight:800;cursor:pointer">
+        🔼 Plan d'action &amp; Escalation
+      </button>
+      <button onclick="goLogin('sqcdp')" style="width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(135deg,#064e3b,#059669);color:white;font-size:15px;font-weight:800;cursor:pointer">
+        📊 SQCDP
+      </button>
+    </div>
+    <div style="margin-top:20px;border-top:1px solid #e5e7eb;padding-top:16px">
+      <button onclick="openAdminLogin()" style="border:1px solid #d1d5db;background:transparent;color:#6b7280;border-radius:8px;padding:7px 16px;cursor:pointer;font-size:11px;font-weight:700">⚙️ Administration</button>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 2 : Login Escalation -->
+  <div id="cardEscalation" style="display:none;background:white;border-radius:20px;padding:36px 44px;width:100%;max-width:420px;text-align:center;box-shadow:0 20px 60px #0004">
+    <img src="" id="flogo2" style="max-width:260px;width:85%;margin-bottom:12px;object-fit:contain">
+    <p style="margin:0 0 4px;color:#1f4e79;font-size:15px;font-weight:800">Plan d'action &amp; Escalation</p>
+    <p style="margin:0 0 20px;color:#6b7280;font-size:12px">Saisir votre code et mot de passe</p>
+    <input type="text" id="loginInput" placeholder="Code d'accès" autocomplete="off"
+      onkeydown="if(event.key==='Enter')document.getElementById('loginPwd').focus()"
+      style="width:100%;border:2px solid #e5e7eb;border-radius:10px;padding:12px 14px;font-size:15px;margin-bottom:10px;box-sizing:border-box;outline:none;text-transform:uppercase">
+    <input type="password" id="loginPwd" placeholder="Mot de passe" autocomplete="off"
+      onkeydown="if(event.key==='Enter')doLogin()"
+      style="width:100%;border:2px solid #e5e7eb;border-radius:10px;padding:12px 14px;font-size:15px;margin-bottom:12px;box-sizing:border-box;outline:none">
+    <button onclick="doLogin()" style="width:100%;padding:13px;border:0;border-radius:10px;background:linear-gradient(135deg,#1f4e79,#2f75b5);color:white;font-size:15px;font-weight:800;cursor:pointer">🔐 Accéder</button>
+    <div id="loginError" style="color:#c62828;font-size:12px;margin-top:8px;min-height:18px;font-weight:700"></div>
+    <button onclick="backToChoice()" style="margin-top:12px;border:0;background:transparent;color:#6b7280;cursor:pointer;font-size:12px">← Retour</button>
+  </div>
+
+  <!-- ÉTAPE 2 : Login SQCDP -->
+  <div id="cardSQCDP" style="display:none;background:white;border-radius:20px;padding:36px 44px;width:100%;max-width:420px;text-align:center;box-shadow:0 20px 60px #0004">
+    <img src="" id="flogo3" style="max-width:260px;width:85%;margin-bottom:12px;object-fit:contain">
+    <p style="margin:0 0 4px;color:#059669;font-size:15px;font-weight:800">SQCDP</p>
+    <p style="margin:0 0 20px;color:#6b7280;font-size:12px">Saisir votre code et mot de passe</p>
+    <input type="text" id="loginInputSQCDP" placeholder="Code d'accès" autocomplete="off"
+      onkeydown="if(event.key==='Enter')document.getElementById('loginPwdSQCDP').focus()"
+      style="width:100%;border:2px solid #e5e7eb;border-radius:10px;padding:12px 14px;font-size:15px;margin-bottom:10px;box-sizing:border-box;outline:none;text-transform:uppercase">
+    <input type="password" id="loginPwdSQCDP" placeholder="Mot de passe" autocomplete="off"
+      onkeydown="if(event.key==='Enter')doLoginSQCDP()"
+      style="width:100%;border:2px solid #e5e7eb;border-radius:10px;padding:12px 14px;font-size:15px;margin-bottom:12px;box-sizing:border-box;outline:none">
+    <button onclick="doLoginSQCDP()" style="width:100%;padding:13px;border:0;border-radius:10px;background:linear-gradient(135deg,#064e3b,#059669);color:white;font-size:15px;font-weight:800;cursor:pointer">🔐 Accéder</button>
+    <div id="loginErrorSQCDP" style="color:#c62828;font-size:12px;margin-top:8px;min-height:18px;font-weight:700"></div>
+    <button onclick="backToChoice()" style="margin-top:12px;border:0;background:transparent;color:#6b7280;cursor:pointer;font-size:12px">← Retour</button>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- APPLICATION (visible après connexion)      -->
+<!-- ══════════════════════════════════════════ -->
+<div id="appScreen">
+<header>
+  <div class="header-inner">
+    <!-- Logo Casablanca Aéronautique / Figeac Aero -->
+    <div class="header-logo">
+      <img src="" id="flogo4" alt="Casablanca Aéronautique — Figeac Aero">
+    </div>
+
+    <!-- Boutons auth (avant le slogan pour qu'ils restent visibles) -->
+    <div class="header-right">
+      <span class="auth-badge" id="authBadge">—</span>
+      <button class="logout-btn" onclick="openAdminLogin()" style="background:rgba(255,255,255,.08)">⚙️ Admin</button>
+      <button class="logout-btn" onclick="doLogout()">🔒 Déconnexion</button>
+    </div>
+
+    <!-- Slogan orange -->
+    <div class="header-slogan">
+      <p>
+        <span>The leading partner for</span>
+        major aerospace manufacturers
+      </p>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- SCHÉMA collapsable -->
+<div class="schema-v2" id="schemaBlock">
+  <div class="schema-header" onclick="toggleSchema()">
+    <span style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:13px">📊</span>
+      <span style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.8px;color:var(--main)">Schéma de liaison</span>
+      <span style="font-size:11px;color:var(--muted)">— cliquer une cellule pour naviguer</span>
+    </span>
+    <span class="schema-toggle-btn" id="schemaToggleIcon">∧</span>
+  </div>
+
+  <div id="schemaContent">
+    <div class="schema-scroll">
+
+      <!-- PP0 · FLUX AVAL -->
+      <div class="sg">
+        <div class="sg-title"><span class="sg-dot" style="background:var(--aval)"></span>PP0 · FLUX AVAL <span class="sg-count">5</span></div>
+        <div class="sg-item" id="sn-A1" onclick="goPage('PP0-AVAL-1')">Équipe 1</div>
+        <div class="sg-item" id="sn-A2" onclick="goPage('PP0-AVAL-2')">Équipe 2</div>
+        <div class="sg-item" id="sn-A3" onclick="goPage('PP0-AVAL-3')">Équipe 3</div>
+        <div class="sg-item" id="sn-A4" onclick="goPage('PP0-AVAL-4')">Équipe 4</div>
+        <div class="sg-item" id="sn-A5" onclick="goPage('PP0-AVAL-5')">Équipe 5</div>
+      </div>
+      <div class="sg-arr">›</div>
+      <div class="sg">
+        <div class="sg-title"><span class="sg-dot" style="background:var(--pp1)"></span>PP1 · FLUX AVAL</div>
+        <div class="sg-item sg-center" id="sn-P1AV" onclick="goPage('PP1-AVAL')">PP1 Flux Aval<small>Consolide 5 éq.</small></div>
+      </div>
+
+      <div class="sg-sep"></div>
+
+      <!-- PP0 · FLUX AMONT -->
+      <div class="sg">
+        <div class="sg-title"><span class="sg-dot" style="background:var(--amont)"></span>PP0 · FLUX AMONT <span class="sg-count">3</span></div>
+        <div class="sg-item" id="sn-M1" onclick="goPage('PP0-AMONT-1')">Équipe 1</div>
+        <div class="sg-item" id="sn-M2" onclick="goPage('PP0-AMONT-2')">Équipe 2</div>
+        <div class="sg-item" id="sn-M3" onclick="goPage('PP0-AMONT-3')">Équipe 3</div>
+      </div>
+      <div class="sg-arr">›</div>
+      <div class="sg">
+        <div class="sg-title"><span class="sg-dot" style="background:var(--pp1)"></span>PP1 · FLUX AMONT</div>
+        <div class="sg-item sg-center" id="sn-P1AM" onclick="goPage('PP1-AMONT')">PP1 Flux Amont<small>Consolide 3 éq.</small></div>
+      </div>
+
+      <div class="sg-sep"></div>
+
+      <!-- PP0 · PLANIFICATION -->
+      <div class="sg">
+        <div class="sg-title"><span class="sg-dot" style="background:var(--planif)"></span>PP0 · PLANIFICATION <span class="sg-count">2</span></div>
+        <div class="sg-item" id="sn-P1" onclick="goPage('PP0-PLANIF-1')">Équipe 1</div>
+        <div class="sg-item" id="sn-P2" onclick="goPage('PP0-PLANIF-2')">Équipe 2</div>
+      </div>
+      <div class="sg-arr">›</div>
+      <div class="sg">
+        <div class="sg-title"><span class="sg-dot" style="background:var(--pp1)"></span>PP1 · PLANIFICATION</div>
+        <div class="sg-item sg-center" id="sn-P1PL" onclick="goPage('PP1-PLANIF')">PP1 Planification<small>Consolide 2 éq.</small></div>
+      </div>
+
+      <div class="sg-sep sg-sep-solid"></div>
+
+      <!-- LC -->
+      <div class="sg">
+        <div class="sg-title"><span class="sg-dot" style="background:#283593"></span>LC · PP1 DIRECTS</div>
+        <div class="sg-item" id="sn-LCGD"  onclick="goPageLC('LC-PP1-GD')">PP1 Gest. demande</div>
+        <div class="sg-item" id="sn-LCBFR" onclick="goPageLC('LC-PP1-BFR')">PP1 BFR</div>
+        <div class="sg-item" id="sn-LCDA"  onclick="goPageLC('LC-PP1-DA')">PP1 Data Analyste</div>
+      </div>
+      <div class="sg-arr">›</div>
+      <div class="sg">
+        <div class="sg-title"><span class="sg-dot" style="background:var(--pp2c)"></span>PP2 · LOG. CENTRALE</div>
+        <div class="sg-item sg-center" id="sn-LCPP2" onclick="goPageLC('LC-PP2')">PP2 Log. Centrale<small>GD+BFR+Data</small></div>
+      </div>
+
+      <div class="sg-sep sg-sep-solid"></div>
+
+      <!-- LCA -->
+      <div class="sg">
+        <div class="sg-title"><span class="sg-dot" style="background:#880e4f"></span>LCA · PP1 DIRECTS</div>
+        <div class="sg-item" id="sn-LCACA"  onclick="goPagePole('LCA','LCA-PP1-CA')">PP1 Chargés d'affaires</div>
+        <div class="sg-item" id="sn-LCAADV" onclick="goPagePole('LCA','LCA-PP1-ADV')">PP1 ADV</div>
+      </div>
+      <div class="sg-arr">›</div>
+      <div class="sg">
+        <div class="sg-title"><span class="sg-dot" style="background:#880e4f"></span>PP2 · LOG. CA</div>
+        <div class="sg-item sg-center" id="sn-LCAPP2" onclick="goPagePole('LCA','LCA-PP2')">PP2 Log. CA<small>CA+ADV</small></div>
+      </div>
+
+      <div class="sg-sep sg-sep-solid"></div>
+
+      <!-- LA -->
+      <div class="sg">
+        <div class="sg-title"><span class="sg-dot" style="background:#1b5e20"></span>LA · PP1 DIRECT</div>
+        <div class="sg-item" id="sn-LAAPP" onclick="goPagePole('LA','LA-PP1-APP')">PP1 Approvisionnement</div>
+      </div>
+      <div class="sg-arr">›</div>
+      <div class="sg">
+        <div class="sg-title"><span class="sg-dot" style="background:#1b5e20"></span>PP2 · LOG. APPRO</div>
+        <div class="sg-item sg-center" id="sn-LAPP2" onclick="goPagePole('LA','LA-PP2')">PP2 Log. Appro</div>
+      </div>
+
+      <div class="sg-sep sg-sep-solid"></div>
+
+      <!-- LIE -->
+      <div class="sg">
+        <div class="sg-title"><span class="sg-dot" style="background:#01579b"></span>LIE · PP1 DIRECTS</div>
+        <div class="sg-item" id="sn-LIIMP" onclick="goPagePole('LIE','LIE-PP1-IMP')">PP1 Import</div>
+        <div class="sg-item" id="sn-LIEXP" onclick="goPagePole('LIE','LIE-PP1-EXP')">PP1 Export</div>
+      </div>
+      <div class="sg-arr">›</div>
+      <div class="sg">
+        <div class="sg-title"><span class="sg-dot" style="background:#01579b"></span>PP2 · LOG. IE</div>
+        <div class="sg-item sg-center" id="sn-LIEPP2" onclick="goPagePole('LIE','LIE-PP2')">PP2 Import/Export<small>Import+Export</small></div>
+      </div>
+
+      <div class="sg-sep sg-sep-solid" style="border-left-width:2px"></div>
+
+      <!-- PP2 LP -->
+      <div class="sg">
+        <div class="sg-title"><span class="sg-dot" style="background:var(--pp2c)"></span>PP2 · LOG. PHYSIQUE</div>
+        <div class="sg-item sg-center" id="sn-PP2" onclick="goPage('PP2')">PP2 Logistique<small>Aval+Amont+Planif</small></div>
+      </div>
+      <div class="sg-arr" style="font-size:22px;color:var(--pp3c)">→</div>
+
+      <!-- PP3 -->
+      <div class="sg">
+        <div class="sg-title"><span class="sg-dot" style="background:var(--pp3c)"></span>PP3 · SUPPLY CHAIN</div>
+        <div class="sg-item sg-center" id="sn-PP3" onclick="goPage('DASH')">PP3 Supply<small>Réunion Direction</small></div>
+      </div>
+
+    </div><!-- end schema-scroll -->
+
+
+</div><!-- end schemaContent -->
+</div><!-- end schema-v2 -->
+
+<div class="topbar">
+  <span class="chip" id="pageChip">📄 —</span>
+  <span class="chip">💾 Sauvegarde auto</span>
+</div>
+
+<div class="nav-area">
+  <div class="pole-tabs" id="poleTabs"></div>
+  <div class="pp-tabs" id="ppTabs"></div>
+</div>
+
+<div class="grid" id="kpiGrid">
+  <!-- généré dynamiquement par kpis() selon le service connecté -->
+</div>
+
+<section class="panel">
+  <h2 id="title">—</h2>
+  <div class="hint" id="subtitle"></div>
+  <div class="page-banner" id="pageBanner"></div>
+
+  <!-- Toggle Dashboard / Table -->
+  <div class="dash-toggle" id="viewToggle">
+    <button id="btnTable" class="active" onclick="switchView('table')">📋 Tableau de suivi</button>
+    <button id="btnDash" onclick="switchView('dash')">📊 Dashboard & KPIs</button>
+  </div>
+
+  <!-- VUE TABLE -->
+  <div id="tableView" class="dash-view active">
+  <div id="formPanel" class="panel formPanel" style="display:none;padding:11px;margin-bottom:11px">
+    <h3 style="margin:0 0 8px;color:var(--main);font-size:13px">➕ Nouveau problème</h3>
+    <div class="formgrid">
+      <div><label>Pôle</label><input id="autoPole" class="readonly" readonly></div>
+      <div><label>Page / Équipe</label><input id="autoLevel" class="readonly" readonly></div>
+      <div><label>Flux</label><input id="autoFlux" class="readonly" readonly></div>
+      <div><label>Date saisie</label><input id="autoDate" class="readonly" readonly></div>
+      <div><label>Prochain niveau →</label><input id="autoTo" class="readonly" readonly></div>
+      <div class="fw2"><label>OF / Article</label><input id="newOf" placeholder="OF, article, référence..."></div>
+      <div><label>Criticité</label><select id="newCrit"><option value="A">A — Client / OTD</option><option value="B">B — Atelier</option><option value="C">C — Local</option></select></div>
+      <div><label>Échéance</label><input type="date" id="newDue"></div>
+      <div class="fw2"><label>Responsable</label><input id="newResp" placeholder="Pilote de l'action"></div>
+      <div class="fw5"><label>Impact</label><input id="newImpact" placeholder="OTD, PDP, rupture, retard atelier..."></div>
+      <div class="fw3"><label>Problème / écart</label><textarea id="newProblem" placeholder="Décrire le problème"></textarea></div>
+      <div class="fw2"><label>Cause</label><textarea id="newCause" placeholder="Cause connue ou supposée"></textarea></div>
+      <div class="fw5"><label>Action immédiate</label><textarea id="newAction" placeholder="Action immédiate / corrective"></textarea></div>
+    </div>
+    <button class="btn ok" onclick="addIssue()">+ Ajouter ce problème</button>
+  </div>
+
+  <div class="filterbar">
+    <input id="search" placeholder="Recherche OF / problème / responsable..." oninput="render()" style="width:260px">
+    <select id="filterStatus" onchange="render()"><option value="">Tous statuts</option><option>Ouvert</option><option>En-cours</option><option>Escalade</option><option value="AVerifier">⚠️ À vérifier</option><option>Cloture</option><option>Annule</option></select>
+    <select id="filterCrit" onchange="render()"><option value="">Toutes criticités</option><option value="A">A — OTD</option><option value="B">B — Atelier</option><option value="C">C — Local</option></select>
+    <select id="filterSLA" onchange="render()"><option value="">Tous SLA</option><option value="green">🟢 OK (0-3j)</option><option value="orange">🟠 Surveiller (4-7j)</option><option value="red">🔴 Retard (&gt;7j)</option></select>
+  </div>
+
+  <div style="overflow:auto">
+    <table id="tbl">
+      <thead><tr>
+        <th><input type="checkbox" id="checkAll" onclick="toggleAll(this)"><br>Sél.</th>
+        <th>ID</th><th>Créé</th><th>MAJ</th><th>Âge</th><th>Âge niv.</th><th>SLA</th><th>Esc. auto</th>
+        <th>Pôle</th><th>Page</th><th>Flux</th><th>Liaison →</th>
+        <th>Problème / écart</th><th>OF / Article</th><th>Criticité</th><th>Impact</th>
+        <th>Cause</th><th>Action</th><th>Responsable</th><th>Échéance</th>
+        <th>Statut</th><th>Prochain →</th><th>Historique</th><th>Décision</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="panel" style="margin-top:11px">
+    <h3 style="margin:0 0 6px;color:var(--main);font-size:12px">📋 Journal d'audit</h3>
+    <div class="auditBox" id="auditBox"></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn warn" onclick="runAutoEscalations(false);render()">⚙ Vérifier escalades</button>
+    <button class="btn danger" onclick="deleteSelected()">🗑 Supprimer sélection</button>
+    <button class="btn secondary" onclick="exportCSV()">📥 Export CSV</button>
+    <button class="btn secondary" onclick="window.print()">🖨 Imprimer</button>
+    <button class="btn danger" onclick="resetDemo()">🔄 Réinitialiser démo</button>
+  </div>
+  </div><!-- end tableView -->
+
+  <!-- VUE DASHBOARD -->
+  <div id="dashView" class="dash-view">
+    <div id="dashContent"><!-- généré dynamiquement --></div>
+  </div>
+
+</section>
+</div><!-- end container -->
+</div><!-- end appScreen -->
+
+<!-- ══════════════════════════════════════════ -->
+<!-- ÉCRAN SQCDP (vide pour l'instant)          -->
+<!-- ══════════════════════════════════════════ -->
+<div id="sqcdpScreen" style="display:none">
+  <!-- Header SQCDP -->
+  <header>
+    <div class="header-inner">
+      <div class="header-logo">
+        <img src="" id="sqcdpLogo" style="height:56px;object-fit:contain;filter:brightness(1.1)" alt="Logo">
+      </div>
+      <div class="header-right">
+        <span class="auth-badge" id="sqcdpBadge">—</span>
+        <button class="logout-btn" onclick="doLogoutSQCDP()">🔒 Déconnexion</button>
+      </div>
+      <div class="header-slogan">
+        <p><span>SQCDP</span>Suivi de performance</p>
+      </div>
+    </div>
+  </header>
+
+  <div style="padding:14px;max-width:1900px;margin:auto">
+
+    <!-- Titre -->
+    <div style="margin-bottom:12px">
+      <h2 style="margin:0 0 4px;color:var(--main);font-size:18px">📊 Tableau de bord SQCDP</h2>
+      <p style="margin:0;color:var(--muted);font-size:12px">Sécurité · Qualité · Coût · Délai · Personnel</p>
+    </div>
+
+    <!-- SCHÉMA DE LIAISON SQCDP -->
+    <div class="schema-v2" id="sqcdpSchemaBlock">
+      <div class="schema-header" onclick="toggleSQCDPSchema()">
+        <span>📊 SCHÉMA DE LIAISON SQCDP — cliquer une cellule pour naviguer</span>
+        <span class="schema-toggle-btn" id="sqcdpSchemaToggleIcon">∧</span>
+      </div>
+      <div id="sqcdpSchemaContent">
+        <div class="schema-scroll" id="sqcdpSchemaFlow">
+          <!-- Généré dynamiquement par renderSQCDPSchema() -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation PP (onglets) -->
+    <div id="sqcdpNavTabs" style="margin-bottom:10px"></div>
+
+    <!-- Sélecteur de date + infos périmètre -->
+    <div style="background:white;border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <b style="color:var(--main);font-size:13px">📅 Date :</b>
+      <input type="date" id="sqcdpDate" style="border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;font-size:13px;background:white" onchange="renderSQCDP()">
+      <span id="sqcdpPerimetre" style="color:var(--muted);font-size:12px;font-weight:600"></span>
+      <button id="sqcdpSaveBtn" onclick="saveSQCDPDayData()" style="border:0;border-radius:8px;padding:7px 14px;background:var(--ok);color:white;font-weight:800;font-size:12px;cursor:pointer;margin-left:auto">💾 Sauvegarder</button>
+      <span id="sqcdpSaveMsg" style="color:var(--ok);font-size:12px;font-weight:700"></span>
+    </div>
+
+    <!-- Cards résumé SQCDP -->
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px" id="sqcdpCards"></div>
+
+    <!-- Saisie journalière -->
+    <div style="background:white;border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px">
+      <h3 style="margin:0 0 12px;color:var(--main);font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.5px">📝 Saisie du jour</h3>
+      <div id="sqcdpForm"></div>
+    </div>
+
+    <!-- Calendrier journalier -->
+    <div style="background:white;border:1px solid var(--border);border-radius:12px;padding:16px">
+      <h3 style="margin:0 0 12px;color:var(--main);font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.5px">📅 Calendrier — 30 derniers jours</h3>
+      <div id="sqcdpTrend"></div>
+      <div id="sqcdpWeekBlock"></div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<!-- ══════════════════════════════════════════ -->
+<!-- PANNEAU ADMIN                               -->
+<!-- ══════════════════════════════════════════ -->
+<div id="adminScreen" style="display:none;position:fixed;inset:0;background:#0a0f1e;z-index:10000;overflow-y:auto">
+
+  <!-- Login Admin -->
+  <div id="adminLoginWrap" style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0a0f1e">
+    <div style="background:#1a2235;border:1px solid #1e2d45;border-radius:16px;padding:36px 44px;width:360px;text-align:center">
+      <div style="font-size:36px;margin-bottom:10px">⚙️</div>
+      <h2 style="margin:0 0 4px;color:white;font-size:18px">Administration</h2>
+      <p style="margin:0 0 24px;color:#64748b;font-size:12px">Aero Excellence — Gestion des accès</p>
+      <input type="text" id="adminLoginInput" placeholder="Identifiant" style="width:100%;background:#0d1117;border:1px solid #2d3748;border-radius:8px;padding:10px 12px;color:white;font-size:13px;margin-bottom:10px;box-sizing:border-box">
+      <input type="password" id="adminPwdInput" placeholder="Mot de passe" style="width:100%;background:#0d1117;border:1px solid #2d3748;border-radius:8px;padding:10px 12px;color:white;font-size:13px;margin-bottom:14px;box-sizing:border-box" onkeydown="if(event.key==='Enter')doAdminLogin()">
+      <button onclick="doAdminLogin()" style="width:100%;padding:11px;border:0;border-radius:8px;background:linear-gradient(135deg,#1a237e,#3f51b5);color:white;font-size:14px;font-weight:800;cursor:pointer">Connexion Admin</button>
+      <div id="adminLoginError" style="color:#ff6b6b;font-size:12px;margin-top:10px;min-height:18px"></div>
+      <button onclick="closeAdmin()" style="margin-top:14px;border:0;background:transparent;color:#64748b;cursor:pointer;font-size:12px">← Retour</button>
+    </div>
+  </div>
+
+  <!-- Dashboard Admin -->
+  <div id="adminDashWrap" style="display:none;flex-direction:column;min-height:100vh">
+    <div style="background:linear-gradient(135deg,#0a0f1e,#1a237e);color:white;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #3f51b5">
+      <div>
+        <h1 style="margin:0;font-size:17px">⚙️ Administration — Aero Excellence</h1>
+        <p style="margin:3px 0 0;color:#90a4ae;font-size:11px">Gestion des accès, mots de passe, SLA et indicateurs SQCDP</p>
+      </div>
+      <button onclick="closeAdmin()" style="border:1px solid #3f51b5;background:transparent;color:#90a4ae;border-radius:8px;padding:7px 14px;cursor:pointer;font-size:12px;font-weight:700">✕ Fermer</button>
+    </div>
+    <div style="display:flex;flex:1">
+      <!-- Sidebar -->
+      <div style="width:210px;background:#0d1117;border-right:1px solid #1e2736;padding:12px 0;flex-shrink:0">
+        <div style="padding:6px 16px 3px;color:#374151;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.7px">Navigation</div>
+        <div class="admin-sidebar-item active" onclick="showAdminSection('overview')">📊 Vue d'ensemble</div>
+        <div style="padding:6px 16px 3px;color:#374151;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.7px;margin-top:8px">Services</div>
+        <div class="admin-sidebar-item" onclick="showAdminSection('lp')">🏭 Logistique Physique</div>
+        <div class="admin-sidebar-item" onclick="showAdminSection('lc')">🏢 Logistique Centrale</div>
+        <div class="admin-sidebar-item" onclick="showAdminSection('lca')">🤝 Log. Chargés d'affaires</div>
+        <div class="admin-sidebar-item" onclick="showAdminSection('la')">🏬 Log. Approvisionnement</div>
+        <div class="admin-sidebar-item" onclick="showAdminSection('lie')">🌍 Log. Import/Export</div>
+        <div class="admin-sidebar-item" onclick="showAdminSection('supply')">🔴 PP3 Supply Chain</div>
+        <div style="padding:6px 16px 3px;color:#374151;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.7px;margin-top:8px">Système</div>
+        <div class="admin-sidebar-item" onclick="showAdminSection('access')">🔑 Gestion des accès</div>
+        <div class="admin-sidebar-item" onclick="showAdminSection('sla')">⏱ Paramètres SLA</div>
+        <div style="padding:6px 16px 3px;color:#374151;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.7px;margin-top:8px">SQCDP</div>
+        <div class="admin-sidebar-item" onclick="showAdminSection('sqcdp_admin')">📊 Indicateurs SQCDP</div>
+        <div class="admin-sidebar-item" onclick="showAdminSection('audit')">📋 Journal d'audit</div>
+      </div>
+      <!-- Contenu -->
+      <div style="flex:1;padding:20px;background:#0f1623;overflow-y:auto" id="adminContentArea">
+        <div class="admin-section active" id="as-overview"><div class="admin-stat" id="adminStats"></div><div class="admin-card"><h3>📋 Tous les accès</h3><table class="admin-table" id="adminAllTable"><thead><tr><th>Code MDP</th><th>Service</th><th>Page</th><th>Niveau</th><th>Libellé</th><th>Modifier</th></tr></thead><tbody></tbody></table></div></div>
+        <div class="admin-section" id="as-lp"><div class="admin-card" id="admin-lp-content"></div></div>
+        <div class="admin-section" id="as-lc"><div class="admin-card" id="admin-lc-content"></div></div>
+        <div class="admin-section" id="as-lca"><div class="admin-card" id="admin-lca-content"></div></div>
+        <div class="admin-section" id="as-la"><div class="admin-card" id="admin-la-content"></div></div>
+        <div class="admin-section" id="as-lie"><div class="admin-card" id="admin-lie-content"></div></div>
+        <div class="admin-section" id="as-supply"><div class="admin-card" id="admin-supply-content"></div></div>
+        <div class="admin-section" id="as-access">
+          <div class="admin-card" style="padding:12px 16px;margin-bottom:12px">
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <input id="accessSearch" type="text" placeholder="🔍 Rechercher..." oninput="filterAccessTable()" style="background:#0d1117;border:1px solid #2d3748;border-radius:8px;padding:7px 12px;color:#e2e8f0;font-size:12px;width:240px">
+              <select id="accessFilterPole" onchange="filterAccessTable()" style="background:#0d1117;border:1px solid #2d3748;border-radius:8px;padding:7px 10px;color:#e2e8f0;font-size:12px"><option value="">Tous services</option><option value="LP">LP</option><option value="LC">LC</option><option value="LCA">LCA</option><option value="LA">LA</option><option value="LIE">LIE</option><option value="DASH">PP3</option></select>
+              <select id="accessFilterLevel" onchange="filterAccessTable()" style="background:#0d1117;border:1px solid #2d3748;border-radius:8px;padding:7px 10px;color:#e2e8f0;font-size:12px"><option value="">Tous niveaux</option><option>PP3</option><option>PP2</option><option>PP1</option><option>PP0</option></select>
+              <span id="accessCount" style="color:#64748b;font-size:12px"></span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px" id="accessStats"></div>
+          <div class="admin-card"><h3>🔑 Accès configurés</h3><table class="admin-table" id="accessTable"><thead><tr><th>#</th><th>Code MDP</th><th>Service</th><th>Page</th><th>Niveau</th><th>Flux</th><th>Libellé</th><th>Nouveau code</th><th>Action</th></tr></thead><tbody id="accessTableBody"></tbody></table></div>
+          <div class="admin-card" style="margin-top:12px"><h3>📖 Règles d'accès</h3><table class="admin-table"><thead><tr><th>Niveau</th><th>Voit</th><th>Modifie</th></tr></thead><tbody><tr><td><span class="admin-badge ab-pp3">PP3</span></td><td style="color:#cbd5e1">Tout</td><td style="color:#4caf50">Tout</td></tr><tr><td><span class="admin-badge ab-pp2">PP2</span></td><td style="color:#cbd5e1">PP2+PP1+PP0 de son service</td><td style="color:#ffb74d">PP2 uniquement</td></tr><tr><td><span class="admin-badge ab-pp1">PP1</span></td><td style="color:#cbd5e1">Sa page PP1 + PP0 associés</td><td style="color:#5c85ff">PP1 uniquement</td></tr><tr><td><span class="admin-badge ab-pp0">PP0</span></td><td style="color:#cbd5e1">Sa page uniquement</td><td style="color:#4caf50">Sa page</td></tr></tbody></table></div>
+        </div>
+        <div class="admin-section" id="as-sla">
+          <div class="admin-card"><h3>⏱ Paramètres SLA — Délais d'escalade automatique</h3><p style="color:#94a3b8;font-size:12px;margin-bottom:16px">Nombre de jours maximum avant escalade automatique vers le niveau supérieur.</p><div id="slaConfigContent"></div><div style="margin-top:18px"><button class="admin-btn save" onclick="saveSlaConfig()" style="padding:9px 20px;font-size:13px">💾 Enregistrer les paramètres SLA</button><span id="slaMsg" style="margin-left:12px;font-size:12px;color:#4caf50"></span></div></div>
+          <div class="admin-card" style="margin-top:12px"><h3>📊 Récapitulatif actuel</h3><div id="slaRecap"></div></div>
+        </div>
+        <div class="admin-section" id="as-sqcdp_admin">
+          <div class="admin-card" style="margin-bottom:12px">
+            <h3>➕ Créer un indicateur SQCDP</h3>
+            <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:12px;align-items:end">
+              <div><div class="pole-section-title">Nom de l'indicateur</div><input id="ind-name" placeholder="Ex: Taux de rebut..." style="background:#0d1117;border:1px solid #2d3748;border-radius:8px;padding:8px 10px;color:#e2e8f0;font-size:12px;width:100%;box-sizing:border-box"></div>
+              <div><div class="pole-section-title">Catégorie</div><select id="ind-cat" style="background:#0d1117;border:1px solid #2d3748;border-radius:8px;padding:8px 10px;color:#e2e8f0;font-size:12px;width:100%"><option value="S">🦺 Sécurité</option><option value="Q">✅ Qualité</option><option value="C">💰 Coût</option><option value="D">⏱ Délai</option><option value="P">👥 Personnel</option></select></div>
+              <div><div class="pole-section-title">Unité de mesure</div><input id="ind-unit" placeholder="%, nb, €, h..." style="background:#0d1117;border:1px solid #2d3748;border-radius:8px;padding:8px 10px;color:#e2e8f0;font-size:12px;width:100%;box-sizing:border-box"></div>
+              <div><div class="pole-section-title">Service</div><select id="ind-pole" onchange="updateIndPageSelect()" style="background:#0d1117;border:1px solid #2d3748;border-radius:8px;padding:8px 10px;color:#e2e8f0;font-size:12px;width:100%"><option value="ALL">Tous</option><option value="LP">Log. Physique</option><option value="LC">Log. Centrale</option><option value="LCA">Log. CA</option><option value="LA">Log. Appro</option><option value="LIE">Log. IE</option></select></div>
+              <div><div class="pole-section-title">Niveau PP</div><select id="ind-page" style="background:#0d1117;border:1px solid #2d3748;border-radius:8px;padding:8px 10px;color:#e2e8f0;font-size:12px;width:100%"><option value="ALL">Tous</option></select></div>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <div><div class="pole-section-title">Objectif cible</div><input id="ind-target" placeholder="Ex: 95, 0..." style="background:#0d1117;border:1px solid #2d3748;border-radius:8px;padding:8px 10px;color:#e2e8f0;font-size:12px;width:100px"></div>
+              <div><div class="pole-section-title">Direction</div><select id="ind-direction" style="background:#0d1117;border:1px solid #2d3748;border-radius:8px;padding:8px 10px;color:#e2e8f0;font-size:12px"><option value="max">↑ Maximiser</option><option value="min">↓ Minimiser</option><option value="none">— Aucun</option></select></div>
+              <button class="admin-btn add" onclick="createIndicator()" style="padding:9px 18px;font-size:13px;margin-top:18px">➕ Créer</button>
+              <span id="indCreateMsg" style="color:#4caf50;font-size:12px;margin-top:18px"></span>
+            </div>
+          </div>
+          <div class="admin-card">
+            <h3>📋 Indicateurs configurés</h3>
+            <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+              <select id="filt-cat" onchange="renderIndList()" style="background:#0d1117;border:1px solid #2d3748;border-radius:7px;padding:6px 10px;color:#e2e8f0;font-size:11px"><option value="">Toutes catégories</option><option value="S">🦺 S</option><option value="Q">✅ Q</option><option value="C">💰 C</option><option value="D">⏱ D</option><option value="P">👥 P</option></select>
+              <select id="filt-pole" onchange="renderIndList()" style="background:#0d1117;border:1px solid #2d3748;border-radius:7px;padding:6px 10px;color:#e2e8f0;font-size:11px"><option value="">Tous services</option><option value="ALL">Tous</option><option value="LP">LP</option><option value="LC">LC</option><option value="LCA">LCA</option><option value="LA">LA</option><option value="LIE">LIE</option></select>
+              <span id="indCount" style="color:#64748b;font-size:11px;align-self:center"></span>
+            </div>
+            <table class="admin-table"><thead><tr><th>#</th><th>Nom</th><th>Cat.</th><th>Unité</th><th>Service</th><th>Niveau PP</th><th>Objectif</th><th>Action</th></tr></thead><tbody id="indTableBody"></tbody></table>
+          </div>
+        </div>
+        <div class="admin-section" id="as-audit"><div class="admin-card"><h3>📋 Journal d'audit</h3><div id="adminAuditContent" style="max-height:500px;overflow-y:auto;font-size:12px;color:#cbd5e1"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALES -->
+<div id="histModal" style="display:none;position:fixed;inset:0;background:#0006;z-index:9998;align-items:center;justify-content:center">
+  <div style="background:white;border-radius:14px;padding:22px;min-width:360px;max-width:540px;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 10px 30px #0003" onclick="event.stopPropagation()">
+    <h3 id="histTitle" style="margin:0 0 4px;color:var(--main);font-size:15px">📋 Historique</h3>
+    <div id="histMeta" style="font-size:11px;color:var(--muted);margin-bottom:12px"></div>
+    <div id="histScroll" style="overflow-y:auto;flex:1"></div>
+    <div style="margin-top:14px;text-align:right"><button class="btn secondary" onclick="closeHistModal()">Fermer</button></div>
+  </div>
+</div>
+<div id="deleteModal" style="display:none;position:fixed;inset:0;background:#0006;z-index:9998;align-items:center;justify-content:center">
+  <div style="background:white;border-radius:12px;padding:18px;min-width:320px;box-shadow:0 10px 28px #0003">
+    <h3 style="margin:0 0 9px;color:var(--main);font-size:15px">Suppression sécurisée</h3>
+    <p style="font-size:12px;color:var(--muted)">Mot de passe requis.</p>
+    <input type="password" id="delPwd" placeholder="Mot de passe" style="width:100%;margin:6px 0 10px;border:1px solid #cbd5e1;border-radius:7px;padding:7px;font-size:13px">
+    <div style="display:flex;gap:8px"><button class="btn danger" onclick="confirmDelete()">Supprimer</button><button class="btn secondary" onclick="closeDeleteModal()">Annuler</button></div>
+  </div>
+</div>
+
+</body>
+</html>
